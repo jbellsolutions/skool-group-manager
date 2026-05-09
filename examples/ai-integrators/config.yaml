@@ -1,0 +1,109 @@
+# examples/ai-integrators/config.yaml
+# Path A reference config — AI Integrators group (Justin Bell / Xander)
+# Copy this to config.yaml in the project root and update env vars.
+
+group:
+  name: "AI Integrators"
+  slug: "ai-integrators"
+  skool_url: "https://www.skool.com/ai-integrators"
+  timezone: "America/New_York"
+
+operator:
+  name: "Justin Bell"
+  brand_name: "Xander"
+  slack_webhook_url: "${SLACK_WEBHOOK_URL}"
+  slack_channel: "#daily-ops"
+
+content:
+  tone: "direct, action-focused, no fluff"
+  post_voice: |
+    Write like Xander: in the trenches, results-first, no motivational fluff.
+    Short sentences. Specific numbers when available. Strong CTA.
+    Sign off with energy. Never sound corporate.
+  post_topics:
+    - "AI workflow wins"
+    - "member spotlights"
+    - "quick tips"
+    - "tool breakdowns"
+    - "real-world results"
+  morning_post_time: "08:00"
+  afternoon_post_times:
+    - "14:00"
+    - "16:00"
+  ai_news_sources:
+    - "exa_search"
+
+recruiting:
+  daily_outreach_target: 25
+  follow_up_days: 2
+  warm_lead_sources:
+    - "exa_social_search"
+    - "vault/data/ai-integrators-prior-interest.md"
+  welcome_dm_template: "vault/skills/active/skool-group-manager/welcome-dm.md"
+
+engagement:
+  intake_call_time: "daily 10:00 EST"
+  intake_call_platform: "Zoom"
+  follow_up_hours: 48
+  drip_sequence_days: 7
+  drip_templates_path: "vault/skills/active/skool-group-manager/drip/"
+
+# NOTE: The 'calls' section below is informational only — it is NOT parsed by load_config().
+# Call schedule is set under engagement.intake_call_time above.
+# This section is here as a human-readable reference; LLM agents pick it up via context.
+calls:
+  build_call:
+    enabled: true
+    schedule_label: "daily 10:00 EST"
+    platform: Zoom
+  job_call:
+    enabled: true
+    schedule_label: "daily 14:00 and 16:00 EST"
+
+jap:
+  stall_threshold_days: 2
+  re_engage_threshold_days: 14
+  kpi_fields:
+    - emails_sent
+    - prospecting_members
+    - interviews_booked
+
+schedule:
+  timezone: "America/New_York"
+  weekdays_only: false
+  cron:
+    scrape: "45 7 * * *"
+    morning_burst: "0 8 * * *"
+    afternoon_1: "0 14 * * *"
+    afternoon_2: "0 16 * * *"
+    jap_review: "0 17 * * *"
+    eod_report: "0 18 * * *"
+    resources_check: "0 6 * * 1"
+
+resources:
+  links:
+    - label: "Welcome Module"
+      url: "https://www.skool.com/ai-integrators/classroom/welcome"
+    - label: "Weekly Call Zoom"
+      url: "https://zoom.us/j/000000000"     # replace with your real Zoom meeting ID
+    - label: "Resource Library"
+      url: "https://www.skool.com/ai-integrators/classroom/resources"
+
+vault:
+  member_log_path: "vault/data/ai-integrators-members.md"
+  content_log_path: "vault/data/ai-integrators-content-history.md"
+  run_path: "vault/runs/YYYY-MM-DD/"
+
+notifications:
+  slack_webhook_env: "SLACK_WEBHOOK_URL"
+  eod_format: "xander-checklist"
+
+features:
+  comment_engagement: true
+  resource_health_check: true
+  indoctrination_drip: true
+  exa_content_research: true
+  moderation: false
+  cold_recruiting: true
+  aggressive_automation: false
+  max_scrape_pages: 10

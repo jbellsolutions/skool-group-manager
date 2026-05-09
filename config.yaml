@@ -1,0 +1,79 @@
+# Skool Group Manager — Configuration
+# One config per deployment. Edit this file for your group, then deploy.
+# Full reference: examples/ai-integrators/config.yaml
+# Two complete examples: examples/ai-integrators/ and examples/sanders/
+
+group:
+  name: "Your Group Name"
+  slug: "your-group-slug"               # lowercase, hyphens — matches skool.com URL path
+  skool_url: "https://www.skool.com/your-group-slug"
+  timezone: "America/New_York"          # IANA timezone name
+
+operator:
+  name: "Your Name"
+  brand_name: "YourBrand"              # How you sign DMs (e.g. "Xander", "Coach Sarah")
+  slack_webhook_url: "${SLACK_WEBHOOK_URL}"  # resolved from env at runtime
+  slack_channel: "#daily-ops"
+
+content:
+  tone: "direct, clear, no fluff"
+  post_voice: |
+    Write in first person, conversational tone.
+    Short sentences. Real examples when available. Clear call to action.
+  post_topics:
+    - "quick wins for members"
+    - "community spotlights"
+    - "behind-the-scenes tips"
+  morning_post_time: "08:00"
+  afternoon_post_times: ["14:00", "16:00"]
+
+recruiting:
+  daily_outreach_target: 25            # max DMs per day across all types
+  follow_up_days: 2                    # days before following up with warm leads
+  welcome_dm_template: "vault/skills/active/skool-group-manager/welcome-dm.md"
+
+engagement:
+  intake_call_time: "daily 10:00 EST"  # shown in welcome DMs and intake reminders
+  intake_call_platform: "Zoom"
+  follow_up_hours: 48                  # hours after welcome DM to send intake call reminder
+  drip_sequence_days: 7                # days in the indoctrination drip sequence
+  drip_templates_path: "vault/skills/active/skool-group-manager/drip/"
+
+jap:
+  stall_threshold_days: 2              # days without activity before member is marked STALLED
+  re_engage_threshold_days: 14
+  kpi_fields: ["emails_sent", "interviews_booked"]
+
+schedule:
+  timezone: "America/New_York"
+  weekdays_only: false                 # set true for Mon-Fri only operation
+  # cron defaults (override any individual key here):
+  # scrape: "45 7 * * *"
+  # morning_burst: "0 8 * * *"
+  # afternoon_1: "0 14 * * *"
+  # afternoon_2: "0 16 * * *"
+  # jap_review: "0 17 * * *"
+  # eod_report: "0 18 * * *"
+  # resources_check: "0 6 * * 1"
+
+resources:
+  links: []                            # add URLs to monitor for broken links
+  # - label: "Welcome Module"
+  #   url: "https://www.skool.com/your-group/classroom/..."
+  # - label: "Weekly Call"
+  #   url: "https://zoom.us/j/your-meeting-id"
+
+vault:
+  member_log_path: "vault/data/your-group-slug-members.md"
+  content_log_path: "vault/data/your-group-slug-content-history.md"
+
+notifications:
+  eod_format: "xander-checklist"      # "xander-checklist" | "summary" | "table"
+
+features:
+  comment_engagement: true
+  resource_health_check: true
+  indoctrination_drip: true
+  exa_content_research: false          # requires EXA_API_KEY
+  moderation: false                    # enables delete-post playbook
+  cold_recruiting: true

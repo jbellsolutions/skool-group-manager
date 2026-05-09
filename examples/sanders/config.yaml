@@ -1,0 +1,103 @@
+# examples/sanders/config.yaml
+# Path B reference config — Sanders group (weekdays-only, coaching focus)
+# This config shows how a coaching / career-placement group differs from AI Integrators.
+
+group:
+  name: "Sanders Career Accelerator"
+  slug: "sanders"
+  skool_url: "https://www.skool.com/sanders"
+  timezone: "America/Chicago"
+
+operator:
+  name: "Marcus Sanders"
+  brand_name: "Marcus"
+  slack_webhook_url: "${SLACK_WEBHOOK_URL}"
+  slack_channel: "#ops"
+
+content:
+  tone: "warm, motivational, grounded in real results"
+  post_voice: |
+    Write like Marcus: encouraging but direct. Lead with the win, then the lesson.
+    Use "we" language — you're part of this group too. End with a question or challenge.
+    Never lecture. Always invite.
+  post_topics:
+    - "member wins"
+    - "interview tips"
+    - "mindset shifts"
+    - "resume breakthroughs"
+    - "employer insights"
+  morning_post_time: "08:00"
+  afternoon_post_times:
+    - "12:00"
+    - "15:00"
+  ai_news_sources: []
+
+recruiting:
+  daily_outreach_target: 15
+  follow_up_days: 3
+  warm_lead_sources:
+    - "vault/data/sanders-prior-interest.md"
+  welcome_dm_template: "vault/skills/active/skool-group-manager/welcome-dm.md"
+
+engagement:
+  intake_call_time: "weekdays 11:00 CST"
+  intake_call_platform: "Zoom"
+  follow_up_hours: 72
+  drip_sequence_days: 5
+  drip_templates_path: "vault/skills/active/skool-group-manager/drip/"
+
+# NOTE: The 'calls' section below is informational only — it is NOT parsed by load_config().
+# Call schedule is set under engagement.intake_call_time above.
+# This section is here as a human-readable reference; LLM agents pick it up via context.
+calls:
+  coaching_call:
+    enabled: true
+    schedule_label: "weekdays 11:00 CST"
+    platform: Zoom
+
+jap:
+  stall_threshold_days: 3
+  re_engage_threshold_days: 21
+  kpi_fields:
+    - sessions_attended
+    - applications_submitted
+    - interviews_booked
+    - goals_set
+
+schedule:
+  timezone: "America/Chicago"
+  weekdays_only: true        # <-- Key difference: Monday–Friday only
+  cron:
+    scrape: "45 7 * * *"
+    morning_burst: "0 8 * * *"
+    afternoon_1: "0 12 * * *"
+    afternoon_2: "0 15 * * *"
+    jap_review: "0 17 * * *"
+    eod_report: "0 18 * * *"
+    resources_check: "0 6 * * 1"
+
+resources:
+  links:
+    - label: "Resume Templates"
+      url: "https://www.skool.com/sanders/classroom/resume-templates"
+    - label: "Interview Prep Guide"
+      url: "https://www.skool.com/sanders/classroom/interview-prep"
+
+vault:
+  member_log_path: "vault/data/sanders-members.md"
+  content_log_path: "vault/data/sanders-content-history.md"
+  run_path: "vault/runs/YYYY-MM-DD/"
+
+notifications:
+  slack_webhook_env: "SLACK_WEBHOOK_URL"
+  eod_format: "summary"      # <-- Different from AI Integrators (xander-checklist)
+
+features:
+  comment_engagement: true
+  resource_health_check: true
+  indoctrination_drip: true
+  exa_content_research: false   # No Exa for this group
+  moderation: false
+  cold_recruiting: false        # Warm leads only
+  aggressive_automation: false
+  max_scrape_pages: 5
