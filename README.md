@@ -1,18 +1,41 @@
-# Skool Group Manager
+# Skool Group Operator
 
-Automated community management for [Skool](https://www.skool.com) groups.
-One deployment. One group. Runs itself.
+![Skool Group Operator welcoming and activating a connected member community](docs/assets/skool-group-operator.jpg)
 
-**What it does:**
-- Posts content 3x daily (morning + 2 afternoon drops)
-- Sends welcome DMs to new members, runs them through a drip sequence
-- Detects members who go quiet and sends coaching nudges
-- Monitors resource links for broken URLs
-- Posts a daily Slack report at 6 PM
+Your always-on AI employee for welcoming members, publishing useful content, noticing disengagement, and keeping a [Skool](https://www.skool.com) community moving every day.
+
+One deployment operates one group with its own brand voice, schedule, content themes, member lifecycle, and guardrails.
+
+## The business outcome
+
+A community grows when new members know what to do next, active members keep finding value, and quiet members do not disappear unnoticed. Skool Group Operator owns that operating rhythm so the founder can lead the community instead of chasing the checklist.
+
+It can help you:
+
+- Welcome new members and guide them through a structured onboarding sequence.
+- Publish three useful content drops a day on the configured schedule.
+- Detect stalled members and prepare timely coaching nudges.
+- Track the member journey from new arrival through activation, graduation, or churn.
+- Monitor resource links and route broken items for human review.
+- Produce a daily operations report so the owner sees what happened and what needs attention.
+
+## Daily operating cycle
+
+```text
+Member sync → Morning value post → Welcome and drip messages
+     ↓                                      ↓
+Daily report ← Re-engagement review ← Afternoon content and member support
+```
+
+Human judgment stays in the loop. Daily outreach caps, one-message-per-member limits, credential isolation, auth-failure shutdowns, and review queues are enforced by the implementation.
+
+## Quick Start
+
+Choose either the Railway path for a managed cloud service or the guided local customization path. In both cases, begin with the example configuration, load your real community context, confirm the guardrails, and run a controlled login test before enabling the schedule.
 
 ---
 
-## Path A — Deploy to Railway (30 minutes)
+## Path A — Deploy to Railway
 
 ### Step 1 — Fork and configure
 
@@ -82,7 +105,7 @@ The scrape agent runs at 07:45 on first boot and bootstraps the member database 
 
 ---
 
-## Path B — Custom Config with Claude Code (1 hour)
+## Path B — Guided custom configuration
 
 Clone the repo, open in Claude Code, and run the guided interview:
 
